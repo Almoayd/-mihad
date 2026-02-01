@@ -15,6 +15,22 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           flutter-version: 'stable'
+
+      - name: Ensure Flutter available (fallback)
+        if: always()
+        run: |
+          echo "Checking flutter..."
+          if ! command -v flutter >/dev/null 2>&1; then
+            echo "Flutter not found — installing stable manually"
+            git clone --depth 1 https://github.com/flutter/flutter.git -b stable $HOME/flutter
+            echo "FLUTTER_HOME=$HOME/flutter" >> $GITHUB_ENV
+            echo "$HOME/flutter/bin" >> $GITHUB_PATH
+            flutter --version
+          else
+            echo "Flutter already available"
+            flutter --version
+          fi
+
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze
@@ -30,6 +46,22 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           flutter-version: 'stable'
+
+      - name: Ensure Flutter available (fallback)
+        if: always()
+        run: |
+          echo "Checking flutter..."
+          if ! command -v flutter >/dev/null 2>&1; then
+            echo "Flutter not found — installing stable manually"
+            git clone --depth 1 https://github.com/flutter/flutter.git -b stable $HOME/flutter
+            echo "FLUTTER_HOME=$HOME/flutter" >> $GITHUB_ENV
+            echo "$HOME/flutter/bin" >> $GITHUB_PATH
+            flutter --version
+          else
+            echo "Flutter already available"
+            flutter --version
+          fi
+
       - name: Enable web
         run: flutter config --enable-web
       - name: Install dependencies
